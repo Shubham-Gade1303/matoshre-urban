@@ -158,10 +158,9 @@
   ],
   "transfer": {
     "title": "How a bank transfer works",
-    "demo": "Demo only · No real money moves",
-    "sub": "Follow a ₹1,000 UPI payment from Asha to Ravi.",
-    "left": "Asha’s bank",
-    "right": "Ravi’s bank",
+    "sub": "Follow a ₹1,000 UPI payment from one account to another.",
+    "left": "Sender’s bank",
+    "right": "Recipient’s bank",
     "via": "UPI network",
     "sent": "Debited",
     "received": "Credited",
@@ -169,31 +168,6 @@
     "success": "Confirmed",
     "approved": "Approved",
     "step": "Step",
-    "play": "Play",
-    "pause": "Pause",
-    "replay": "Replay",
-    "stage": "Transfer steps",
-    "steps": [
-      [
-        "Review and approve",
-        "Asha checks Ravi’s name and the ₹1,000 amount, then approves the payment in her app."
-      ],
-      [
-        "Asha’s bank debits ₹1,000",
-        "Her bank verifies the request and deducts ₹1,000 from her account."
-      ],
-      [
-        "UPI routes the payment",
-        "The UPI network sends the payment instruction to Ravi’s bank."
-      ],
-      [
-        "Ravi’s bank credits ₹1,000",
-        "His bank adds ₹1,000 to his account. His balance is now ₹4,000."
-      ],
-      [
-        "Transfer confirmed",
-        "Ravi’s bank confirms the credit. Asha’s app shows that the payment succeeded."
-      ]
-    ]
+    "stage": "Transfer steps"
   }
 }

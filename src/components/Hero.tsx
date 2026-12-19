@@ -1,4 +1,4 @@
-import Image from "next/image";
+import HeroCard from "./HeroCard";
 import Link from "next/link";
 import { ArrowRight, Landmark, Coins, MapPin } from "lucide-react";
 import type { Copy } from "@/lib/locale";
@@ -23,6 +23,10 @@ export function Hero({ t }: { t: Copy }) {
   return (
     <div
       className="hero"
+      onPointerLeave={(e) => {
+        e.currentTarget.style.removeProperty("--dx");
+        e.currentTarget.style.removeProperty("--dy");
+      }}
       onPointerMove={(e) => {
         if (
           e.pointerType !== "mouse" ||
@@ -65,40 +69,7 @@ export function Hero({ t }: { t: Copy }) {
             </Link>
           </div>
         </div>
-        <div className="art" aria-hidden="true">
-          <div className="halo" />
-          <div className="base" />
-          <Image
-            src="/transfer/sender.webp"
-            alt=""
-            width={500}
-            height={500}
-            loading="eager"
-            className="building"
-          />
-          <svg viewBox="0 0 600 500">
-            {[
-              "M-60 380 Q680 270 557 108 Q520 64 470 76",
-              "M65 97 C-88 261 552 429 700 312",
-            ].map((d) => (
-              <g key={d}>
-                <path d={d} />
-                <path className="spark" d={d} />
-              </g>
-            ))}
-            {Array.from({ length: 44 }, (_, i) => (
-              <circle
-                key={i}
-                cx={(i * 173) % 610}
-                cy={(i * i * 7) % 440}
-                r={(i % 3) * 0.8 + 0.6}
-              />
-            ))}
-          </svg>
-          {[0, 1, 2, 3].map((i) => (
-            <i key={i} className={"money c" + i} />
-          ))}
-        </div>
+        <HeroCard t={t} />
       </div>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { RotateCcw } from "lucide-react";
 import type { Copy } from "@/lib/locale";
 const limits = [
@@ -92,11 +92,13 @@ export default function Calculator({
       <div className="summary" aria-live="polite">
         <div
           className="ring"
-          style={{
-            background: valid
-              ? "conic-gradient(#ffcb03 " + (100 * p) / total + "%,#ff858e 0)"
-              : "#ffffff33",
-          }}
+          aria-hidden="true"
+          style={
+            {
+              "--share": valid ? (100 * p) / total + "%" : "0%",
+              background: valid ? undefined : "#ffffff33",
+            } as CSSProperties
+          }
         >
           ₹
         </div>

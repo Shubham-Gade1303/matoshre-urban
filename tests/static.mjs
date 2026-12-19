@@ -10,6 +10,11 @@ try {
   p.setDefaultTimeout(6000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
+  p.on("response", (response) => {
+    if (response.url().includes("/__next.") && !response.ok()) {
+      errors.push(`Prefetch ${response.status()} ${response.url()}`);
+    }
+  });
   await p.route("https://maps.google.com/**", (r) => r.abort());
   async function go(path) {
     assert.equal(
@@ -24,7 +29,7 @@ try {
   await p.waitForTimeout(500);
   await p.click(".switch button:last-child");
   await p.click(".hamb");
-  await p.locator(".mobile .drop button").last().click();
+  await p.locator(".mobile .drop button").nth(1).click();
   await p.click('.mobile a[href="/gold-loan/"]');
   await p.waitForURL("**/gold-loan/");
   await p.waitForSelector("html[lang=en]");
@@ -46,17 +51,13 @@ try {
   await go("/transfer/");
   await p.waitForSelector("html[lang=en]");
   await p.waitForTimeout(550);
-  console.log(await p.innerText(".mu-player"));
-  await p.click(".mu-player");
-  for (let j = 0; j < 5; j++)
-    await p.locator(".mu-steps button").nth(j).click();
-  console.log(await p.innerText(".mu-transfer"));
-  await p.click("[aria-label=Replay]");
+  assert.equal(await p.locator(".mu-bar").count(), 5);
   await p.emulateMedia({ reducedMotion: "reduce" });
   await go("/transfer/");
   await p.waitForSelector("html[lang=en]");
   await p.waitForTimeout(450);
-  assert.match(await p.innerText(".mu-player"), /Play/);
+  await p.locator(".mu-seek").last().click();
+  await p.locator(".mu-ok").waitFor();
   await go("/contact/");
   await p.click("form button");
   await p.waitForSelector("form [role=status]:not(:empty)");
@@ -75,6 +76,13 @@ try {
   console.log(paths.length);
   for (const path of paths) {
     await go(path);
+    const metadata = await p.title();
+    assert(
+      /[\u0900-\u097f]/.test(metadata) &&
+        /[A-Za-z]/.test(metadata) &&
+        !metadata.includes("??"),
+      metadata,
+    );
     await p.waitForSelector("html[lang=en]");
     for (const lang of ["en", "mr"]) {
       if (lang === "mr") await p.click(".switch button:first-of-type");
@@ -83,7 +91,7 @@ try {
         const bad = await p.evaluate(() =>
           [
             ...document.querySelectorAll(
-              "body,.bar,.tile,.calculator,.mu-transfer,form,.quick",
+              "body,.bar,.tile,.calculator,.mu-transfer,form,.quick,.choices,.card-buttons,.prepare,.reading,footer",
             ),
           ]
             .filter((e) => e.scrollWidth > e.clientWidth + 2)

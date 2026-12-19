@@ -1,4 +1,5 @@
-export const products = [
+import { published } from "./publications";
+export const loans = [
   "gold-loan",
   "home-loan",
   "vehicle-loan",
@@ -10,9 +11,9 @@ export const products = [
   "fd-loan",
   "cash-credit",
   "daily-loan",
-  "daily-deposit",
-  "fixed-deposit",
-  "group-account",
+];
+export const deposits = ["daily-deposit", "fixed-deposit", "group-account"];
+export const services = [
   "sms",
   "aadhaar",
   "net-banking",
@@ -20,6 +21,7 @@ export const products = [
   "electricity",
   "cheque",
 ];
+export const products = [...loans, ...deposits, ...services];
 export const pages = [
   "",
   "about",
@@ -39,10 +41,17 @@ export const pages = [
   "women",
   "enquiry",
   "location",
+  "privacy",
+  "grievance",
+  ...published,
 ];
 export const routes = [...pages.slice(1), ...products];
 export function group(i: number) {
-  return i < 11 ? 3 : i < 14 ? 2 : 4;
+  return loans.includes(products[i])
+    ? 3
+    : deposits.includes(products[i])
+      ? 2
+      : 4;
 }
 export const phone = "+919284699392",
   email = "Matosriurbanvihamandwa@gmail.com";

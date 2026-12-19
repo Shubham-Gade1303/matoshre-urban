@@ -221,20 +221,14 @@ type SceneProps = {
   language: TransferLanguage;
   reduced?: boolean;
   onStep?: (step: number) => void;
-  onToggle?: () => void;
   onLanguage?: (locale: TransferLanguage) => void;
-  playing?: boolean;
-  onReplay?: () => void;
 };
 export function TransferFrame({
   time: t,
   language: lang,
   reduced = false,
   onStep,
-  onToggle,
   onLanguage,
-  playing,
-  onReplay,
 }: SceneProps) {
   const id = useId().replace(/[^a-zA-Z0-9]/g, "");
   const l = languages[lang],
@@ -312,7 +306,7 @@ export function TransferFrame({
   };
   return (
     <section
-      className={"mu-transfer " + (onToggle ? "mu-interactive" : "mu-film")}
+      className="mu-transfer mu-interactive"
       lang={lang}
       aria-label={l.title}
     >
@@ -345,7 +339,6 @@ export function TransferFrame({
               </button>
             </div>
           )}
-          {!onToggle && <span className="mu-demo">{l.demo}</span>}
         </div>
         <header className="mu-head">
           <h2>{l.title}</h2>
@@ -436,7 +429,7 @@ export function TransferFrame({
         </div>
         <div className="mu-bottom">
           <div className="mu-steps" role="group" aria-label={l.stage}>
-            {l.steps.map(([name], i) => {
+            {Array.from({ length: 5 }, (_, i) => {
               const progress = clamp((t + 0.01) / stepLength - i);
               const bar = (
                 <span className="mu-bar">
@@ -446,69 +439,22 @@ export function TransferFrame({
               return onStep ? (
                 <button
                   type="button"
-                  key={name}
+                  key={i}
                   className="mu-seek"
-                  title={name}
                   aria-current={step === i ? "step" : undefined}
-                  aria-label={l.step + " " + (i + 1) + " — " + name}
+                  aria-label={l.step + " " + (i + 1)}
                   onClick={() => onStep(i)}
                 >
                   {bar}
                 </button>
               ) : (
-                <div className="mu-seek" key={name}>
+                <div className="mu-seek" key={i}>
                   {bar}
                 </div>
               );
             })}
           </div>
-          <div className="mu-description" aria-live="polite" aria-atomic="true">
-            <h3>
-              <strong>
-                {l.step} {step + 1}
-              </strong>
-              {l.steps[step][0]}
-            </h3>
-            <p>{l.steps[step][1]}</p>
-          </div>
         </div>
-        {onToggle && (
-          <div className="mu-tools">
-            <div className="mu-actions">
-              <button type="button" className="mu-player" onClick={onToggle}>
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  {playing ? (
-                    <path d="M6 4h4v16H6zM14 4h4v16h-4z" />
-                  ) : (
-                    <path d="M6 3L21 12L6 21Z" />
-                  )}
-                </svg>
-                {playing ? l.pause : t >= duration ? l.replay : l.play}
-              </button>
-              {t < duration && (
-                <button
-                  className="mu-restart"
-                  type="button"
-                  onClick={onReplay}
-                  title={l.replay}
-                  aria-label={l.replay}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path
-                      d="M4 5v6h6M4 11a8.3 8.3 0 1 1 2 7"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      fill="none"
-                    />
-                  </svg>
-                </button>
-              )}
-            </div>
-            <span className="mu-demo">{l.demo}</span>
-          </div>
-        )}
       </div>
     </section>
   );
@@ -577,11 +523,7 @@ export default function TransferAnimation({
         time={time}
         language={language}
         reduced={reduced}
-
-        playing={running}
-        onToggle={() => (time >= duration ? go(0, true) : run(!running))}
-        onReplay={() => go(0, true)}
-        onStep={(i) => go(i * stepLength + 3.2, false)}
+        onStep={(i) => go(i * stepLength + 3.2, autoPlay && !reduced)}
       />
     </div>
   );

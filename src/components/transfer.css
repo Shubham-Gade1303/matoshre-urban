@@ -89,7 +89,7 @@
 .mu-transfer .mu-view {
   position: relative;
   isolation: isolate;
-  height: 56.25cqw;
+  height: 46cqw;
   overflow: hidden;
   background:
     radial-gradient(ellipse 44% 41% at 50% 40%, #8c263237 20%, transparent 92%),
@@ -100,9 +100,6 @@
       #170b14 100%
     );
   color: white;
-}
-.mu-interactive .mu-view {
-  height: 61.8cqw;
 }
 .mu-grid {
   position: absolute;
@@ -126,8 +123,7 @@
     linear-gradient(90deg, #e495965e 1px, transparent 1px);
   background-size: 5cqw 3.8cqw;
 }
-.mu-top,
-.mu-tools {
+.mu-top {
   position: absolute;
   left: 4cqw;
   right: 4cqw;
@@ -163,10 +159,6 @@
 }
 .mu-lang button:hover:not([aria-pressed="true"]) {
   background: #ffffff1a;
-}
-.mu-demo {
-  font-size: max(14px, 1.1cqw);
-  color: var(--muted);
 }
 .mu-transfer .mu-head {
   position: absolute;
@@ -458,71 +450,6 @@
 button.mu-seek:hover .mu-bar {
   background: #ffffff70;
 }
-.mu-description {
-  margin-top: 1.15cqw;
-}
-.mu-description h3 {
-  display: flex;
-  align-items: center;
-  gap: 1.05cqw;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 2.31cqw;
-  letter-spacing: -0.026em;
-  color: #fffbf3;
-}
-.mu-description h3 strong {
-  font-size: 1.05cqw;
-  letter-spacing: 0.06em;
-  line-height: 1.45;
-  text-transform: uppercase;
-  padding: 0.27cqw 0.65cqw;
-  background: #ffa74a14;
-  border: 1px solid #ffc76b52;
-  color: var(--gold);
-  border-radius: 0.42cqw;
-}
-.mu-description p {
-  font-size: 1.5cqw;
-  color: var(--muted);
-  margin: 0.67cqw auto 0;
-  letter-spacing: -0.007em;
-}
-.mu-tools {
-  bottom: 1.65cqw;
-  justify-content: space-between;
-}
-.mu-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.78cqw;
-}
-.mu-player svg,
-.mu-restart svg {
-  height: 1.35em;
-  width: 1.35em;
-  fill: currentColor;
-}
-.mu-actions button {
-  display: flex;
-  gap: 0.6em;
-  color: #fff6e0;
-  font-weight: 700;
-  font-size: max(14px, 1cqw);
-  border-radius: 50px;
-  height: max(40px, 3.14cqw);
-  border: 1px solid #ffdead5c;
-}
-.mu-actions .mu-player {
-  padding: 0 1.25em;
-}
-.mu-actions .mu-restart {
-  height: max(40px, 3.14cqw);
-  width: max(40px, 3.14cqw);
-}
-.mu-actions button:hover {
-  background: #fff1e22b;
-}
 .mu-transfer:lang(mr) :is(h2, h3, h3 strong, .mu-role, p) {
   letter-spacing: 0;
   line-height: 1.5;
@@ -536,9 +463,8 @@ button.mu-seek:hover .mu-bar {
 }
 @container mutransfer (min-width:761px) and (max-width:1100px) {
   .mu-interactive .mu-view {
-    height: 67cqw;
+    height: 48cqw;
   }
-  .mu-description p,
   .mu-transfer .mu-head p {
     font-size: 1.84cqw;
   }
@@ -552,7 +478,6 @@ button.mu-seek:hover .mu-bar {
   .mu-steps .mu-seek {
     height: 3.7cqw;
   }
-  .mu-description h3 strong,
   .mu-delta {
     font-size: 1.35cqw;
   }
@@ -564,18 +489,16 @@ button.mu-seek:hover .mu-bar {
   .mu-interactive .mu-view {
     height: auto;
     min-height: 0;
-    padding: 18px 0 22px;
+    padding: 14px 0 6px;
   }
   .mu-interactive .mu-top,
   .mu-transfer.mu-interactive .mu-head,
   .mu-interactive .mu-scene,
-  .mu-interactive .mu-bottom,
-  .mu-interactive .mu-tools {
+  .mu-interactive .mu-bottom {
     position: relative;
     inset: auto;
   }
-  .mu-top,
-  .mu-tools {
+  .mu-top {
     margin: 0 5%;
   }
   .mu-logo {
@@ -587,7 +510,7 @@ button.mu-seek:hover .mu-bar {
     min-height: 32px;
   }
   .mu-transfer.mu-interactive .mu-head {
-    margin: 30px 5% 0;
+    margin: 18px 5% 0;
   }
   .mu-transfer .mu-head h2,
   .mu-transfer:lang(mr) .mu-head h2 {
@@ -604,7 +527,7 @@ button.mu-seek:hover .mu-bar {
     margin-top: 8px;
   }
   .mu-scene {
-    height: calc(40cqw + 69px);
+    height: calc(33.5cqw + max(72px, 17cqw));
     margin-top: 28px;
   }
   .mu-transfer .mu-track {
@@ -637,7 +560,7 @@ button.mu-seek:hover .mu-bar {
   }
   .mu-role {
     font-size: clamp(13px, 3.6cqw, 19px);
-    white-space: nowrap;
+    white-space: normal;
     letter-spacing: -0.025em;
   }
   .mu-balance,
@@ -662,44 +585,6 @@ button.mu-seek:hover .mu-bar {
     width: 14cqw;
     height: 36px;
   }
-  .mu-description {
-    margin-top: 10px;
-    min-height: 149px;
-  }
-  .mu-description h3 {
-    flex-direction: column;
-    gap: 9px;
-    font-size: clamp(19px, 5.2cqw, 24px);
-  }
-  .mu-description h3 strong {
-    font-size: 12px;
-    padding: 3px 9px;
-    border-radius: 6px;
-  }
-  .mu-description p {
-    font-size: 16px;
-    margin: 8px auto 0;
-    max-width: 33em;
-    line-height: 1.5;
-  }
-  .mu-tools {
-    flex-direction: column;
-    gap: 16px;
-    margin-top: 15px;
-  }
-  .mu-demo {
-    font-size: 13px;
-  }
-  .mu-actions {
-    gap: 12px;
-  }
-  .mu-actions button,
-  .mu-actions .mu-restart {
-    height: 44px;
-  }
-  .mu-actions .mu-restart {
-    width: 44px;
-  }
 }
 @container mutransfer (max-width:365px) {
   .mu-lang button {
@@ -711,9 +596,6 @@ button.mu-seek:hover .mu-bar {
   }
   .mu-delta {
     font-size: 9px;
-  }
-  .mu-description {
-    min-height: 167px;
   }
 }
 .mu-steps .mu-seek {

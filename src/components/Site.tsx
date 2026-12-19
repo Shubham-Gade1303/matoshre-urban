@@ -58,6 +58,11 @@ import { pages, products, group, phone, email } from "@/lib/routes";
 import { title } from "@/lib/locale";
 import mr from "../../messages/mr.json";
 import en from "../../messages/en.json";
+import { guide } from "@/lib/guide";
+import { published } from "@/lib/publications";
+import { Guidance, Resources, Highlights } from "./Resources";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import Calculator from "./Calculator";
 import { Hero, Fort } from "./Hero";
 import TransferAnimation from "./TransferAnimation";
@@ -85,7 +90,8 @@ const icons = [
 ];
 const Locale = createContext(mr);
 const url = (slug: string) => (slug ? "/" + slug + "/" : "/");
-const maps = encodeURIComponent(en.address);
+const mapUrl = "https://maps.app.goo.gl/7fsAWeL4Y9G3qp6D9";
+const mapPin = "19.4558233,75.5789359";
 const subscribe = (fn: () => void) => {
   window.addEventListener("storage", fn);
   return () => window.removeEventListener("storage", fn);
@@ -106,7 +112,7 @@ function Logo() {
         alt={t.full}
         width={216}
         height={51}
-        priority
+        preload
       />
     </Link>
   );
@@ -118,6 +124,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     t = english ? en : mr;
   const [open, toggle] = useState(-1),
     [drawer, show] = useState(false);
+  const g = guide[english ? "en" : "mr"];
   const path = usePathname();
   useEffect(() => {
     document.documentElement.lang = english ? "en" : "mr";
@@ -142,9 +149,21 @@ export function Shell({ children }: { children: React.ReactNode }) {
   }
   function links(mobile = false) {
     return t.nav.map((x, i) =>
-      i === 2 || i === 3 ? (
-        <div key={i} className="drop">
+      i === 2 || i === 3 || i === 4 ? (
+        <div
+          key={i}
+          className="drop"
+          onBlur={(e) => {
+            if (!e.currentTarget.contains(e.relatedTarget)) toggle(-1);
+          }}
+        >
           <button
+            aria-current={
+              path === url(pages[i]) ||
+              products.some((p, j) => group(j) === i && path === url(p))
+                ? "page"
+                : undefined
+            }
             aria-expanded={open === i}
             onClick={() => toggle(open === i ? -1 : i)}
           >
@@ -195,7 +214,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <header className="top">
           <div className="bar">
             <Logo />
-            <nav>{links()}</nav>
+            <nav aria-label={t.menu}>{links()}</nav>
             <div className="switch">
               <Globe size={16} />
               {["मराठी", "English"].map((x, i) => (
@@ -241,7 +260,14 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   </SheetClose>
                 </SheetTitle>
                 <small>{t.full}</small>
-                <div className="mobile">{links(true)}</div>
+                <div className="mobile">
+                  {links(true)}
+                  {["faq", "enquiry", "grievance", ...published].map((s) => (
+                    <Link key={s} href={url(s)} onClick={leave}>
+                      {title(t, s)}
+                    </Link>
+                  ))}
+                </div>
                 {call}
               </SheetContent>
             </Sheet>
@@ -255,20 +281,32 @@ export function Shell({ children }: { children: React.ReactNode }) {
               <p>{t.full}</p>
             </div>
             <div>
+              <strong>{g.links}</strong>
               {t.nav.slice(1, 5).map((x, i) => (
                 <Link key={x} href={url(pages[i + 1])}>
                   {x}
                 </Link>
               ))}
-            </div>
-            <div>
-              {pages.slice(5, 11).map((s) => (
+              {published.map((s) => (
                 <Link key={s} href={url(s)}>
                   {title(t, s)}
                 </Link>
               ))}
             </div>
-            <Contacts />
+            <div>
+              <strong>{g.support}</strong>
+              {[...pages.slice(5, 11), "enquiry", "privacy", "grievance"].map(
+                (s) => (
+                  <Link key={s} href={url(s)}>
+                    {title(t, s)}
+                  </Link>
+                ),
+              )}
+            </div>
+            <div>
+              <strong>{g.office}</strong>
+              <Contacts />
+            </div>
           </div>
         </footer>
       </MotionConfig>
@@ -287,7 +325,7 @@ function Contacts() {
         <Mail />
         {email}
       </a>
-      <a href={"https://www.google.com/maps/search/?api=1&query=" + maps}>
+      <a href={mapUrl}>
         <MapPin />
         {t.address}
       </a>
@@ -295,8 +333,11 @@ function Contacts() {
   );
 }
 function Enquiry() {
+  const params = useSearchParams();
+  const product = params.get("product") ?? "";
   const t = useContext(Locale),
     [status, update] = useState(0);
+  const g = guide[t === mr ? "mr" : "en"];
   return (
     <form
       noValidate
@@ -304,6 +345,8 @@ function Enquiry() {
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        const topic =
+          t.names[products.indexOf(String(data.get("product")))] ?? g.general;
         const fields = t.inputs.map((_, i) =>
           String(data.get(String(i))).trim(),
         );
@@ -320,7 +363,7 @@ function Enquiry() {
           "mailto:" +
           email +
           "?subject=" +
-          encodeURIComponent(t.form) +
+          encodeURIComponent(t.form + " - " + topic) +
           "&body=" +
           encodeURIComponent(
             fields.map((v, i) => t.inputs[i] + " – " + v).join("\n"),
@@ -328,6 +371,21 @@ function Enquiry() {
       }}
     >
       <h3>{t.form}</h3>
+      <label>
+        {g.product}
+        <select
+          name="product"
+          key={product}
+          defaultValue={products.includes(product) ? product : ""}
+        >
+          <option value="">{g.general}</option>
+          {products.map((slug, i) => (
+            <option value={slug} key={slug}>
+              {t.names[i]}
+            </option>
+          ))}
+        </select>
+      </label>
       {t.inputs.map((x, i) => (
         <label key={i}>
           {x}
@@ -343,7 +401,12 @@ function Enquiry() {
           )}
         </label>
       ))}
-      <p>{t.privacy}</p>
+      <p>
+        {t.privacy}{" "}
+        <Link className="underline" href="/privacy/">
+          {g.privacyTitle}
+        </Link>
+      </p>
       <button className="btn red">
         <Mail />
         {t.send}
@@ -400,6 +463,60 @@ function FortMonth() {
     </div>
   );
 }
+function Explorer() {
+  const t = useContext(Locale),
+    g = guide[t === mr ? "mr" : "en"];
+  const [active, choose] = useState(2);
+  const tabs = [2, 3, 4];
+  return (
+    <section className="wrap explorer">
+      <span className="eyebrow">{g.choose}</span>
+      <h2>{g.explore}</h2>
+      <div className="choices" role="tablist" aria-label={g.explore}>
+        {tabs.map((n, i) => (
+          <button
+            type="button"
+            key={n}
+            role="tab"
+            id={"choice-" + n}
+            aria-selected={active === n}
+            tabIndex={active === n ? 0 : -1}
+            aria-controls={"panel-" + n}
+            onClick={() => choose(n)}
+            onKeyDown={(e) => {
+              const next = (
+                {
+                  ArrowRight: (i + 1) % 3,
+                  ArrowLeft: (i + 2) % 3,
+                  Home: 0,
+                  End: 2,
+                } as Record<string, number>
+              )[e.key];
+              if (next === undefined) return;
+              e.preventDefault();
+              choose(tabs[next]);
+              document.getElementById("choice-" + tabs[next])?.focus();
+            }}
+          >
+            {t.nav[n]}
+          </button>
+        ))}
+      </div>
+      <p className="topic-note">{g.topics}</p>
+      {tabs.map((n) => (
+        <div
+          key={n}
+          role="tabpanel"
+          id={"panel-" + n}
+          aria-labelledby={"choice-" + n}
+          hidden={active !== n}
+        >
+          {active === n && <Catalog index={n} />}
+        </div>
+      ))}
+    </section>
+  );
+}
 function Catalog({ index }: { index: number }) {
   const t = useContext(Locale);
   return (
@@ -436,9 +553,14 @@ export function Site({ slug }: { slug: string }) {
     i = products.indexOf(slug),
     page = pages.indexOf(slug),
     home = !slug;
+  const lang = t === mr ? "mr" : "en";
+  const g = guide[lang];
   const show = (...ids: number[]) => home || ids.includes(page);
   const ask = (
-    <Link className="btn red" href="/enquiry/">
+    <Link
+      className="btn red"
+      href={i >= 0 ? "/enquiry/?product=" + slug : "/enquiry/"}
+    >
       {t.ask}
       <ArrowUpRight />
     </Link>
@@ -489,17 +611,37 @@ export function Site({ slug }: { slug: string }) {
           <Fort />
         </div>
       )}
+      {home && <Explorer />}
+      <Resources slug={slug} lang={lang} />
+      {(slug === "privacy" || slug === "grievance") && (
+        <>
+          <Guidance slug={slug} lang={lang} />
+          <div className="wrap reading">
+            <Contacts />
+          </div>
+        </>
+      )}
       {i >= 0 && (
         <section className="wrap product">
           <Icon />
           <p>{t.description[i]}</p>
+          <Guidance slug={slug} lang={lang} />
           <h3>{t.before}</h3>
           <p>{t.terms}</p>
           <div className="actions">
             {ask}
-            {i < 14 && (
-              <Link className="btn" href={i < 11 ? "/emi/" : "/maturity/"}>
-                {t.calc[+(i >= 11)]}
+            {(group(i) === 3 || slug === "fixed-deposit") && (
+              <Link
+                className="btn"
+                href={group(i) === 3 ? "/emi/" : "/maturity/"}
+              >
+                {t.calc[+(slug === "fixed-deposit")]}
+                <ArrowRight />
+              </Link>
+            )}
+            {group(i) !== 4 && (
+              <Link className="more" href="/rates/">
+                {g.fees}
                 <ArrowRight />
               </Link>
             )}
@@ -513,6 +655,7 @@ export function Site({ slug }: { slug: string }) {
             <h2>{t.motto}</h2>
             <strong>{t.full}</strong>
             <p>{t.about}</p>
+            {!home && <p>{g.aboutMore}</p>}
             {home ? (
               <Link href="/about/" className="more">
                 {t.details}
@@ -539,18 +682,20 @@ export function Site({ slug }: { slug: string }) {
           </div>
         </section>
       )}
-      {[3, 2, 4].map(
-        (n) =>
-          show(n) && (
-            <div className={"band b" + n} key={n}>
-              <section className="wrap">
-                {home && heading(n)}
-                <Catalog index={n} />
-                {!home && <p className="mt-6">{t.terms}</p>}
-              </section>
-            </div>
-          ),
-      )}
+      {show(1) && <Highlights lang={lang} />}
+      {!home &&
+        [3, 2, 4].map(
+          (n) =>
+            show(n) && (
+              <div className={"band b" + n} key={n}>
+                <section className="wrap">
+                  <p className="topic-note">{g.topics}</p>
+                  <Catalog index={n} />
+                  <p className="mt-6">{t.terms}</p>
+                </section>
+              </div>
+            ),
+        )}
       {show(4, 8) && (
         <div className="wrap demo">
           <TransferAnimation defaultLanguage={t === mr ? "mr" : "en"} />
@@ -574,10 +719,11 @@ export function Site({ slug }: { slug: string }) {
           </section>
         </div>
       )}
+      {page === 5 && <Guidance slug={slug} lang={lang} />}
       {show(9) && <FortMonth />}
       {show(10) && (
         <section className="wrap questions">
-          {home && heading(10)}
+          {home ? heading(10) : <h2>{g.support}</h2>}
           <div>
             {t.questions.map((q, j) => (
               <details key={j}>
@@ -595,28 +741,27 @@ export function Site({ slug }: { slug: string }) {
         <div className="band b3">
           <section className="wrap contact">
             <div>
-              {heading(7)}
+              {home ? heading(7) : <h2>{g.office}</h2>}
               <Contacts />
               <iframe
                 title={t.short[5]}
                 loading="lazy"
                 src={
                   "https://maps.google.com/maps?q=" +
-                  maps +
-                  "&hl=" +
+                  mapPin +
+                  "&z=17&hl=" +
                   (t === mr ? "mr" : "en") +
                   "&output=embed"
                 }
               />
-              <a
-                className="more"
-                href={"https://www.google.com/maps/search/?api=1&query=" + maps}
-              >
+              <a className="more" href={mapUrl}>
                 {t.maps}
                 <ArrowUpRight />
               </a>
             </div>
-            <Enquiry />
+            <Suspense fallback={<p>{t.form}</p>}>
+              <Enquiry />
+            </Suspense>
           </section>
         </div>
       )}

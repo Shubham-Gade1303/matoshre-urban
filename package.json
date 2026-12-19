@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/export-prefetch.mjs",
     "start": "serve out",
     "lint": "eslint"
   },
