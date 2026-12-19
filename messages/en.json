@@ -1,0 +1,199 @@
+{
+  "brand": "Matoshree Urban",
+  "full": "Matoshree Urban Mahila Co-operative Credit Society Ltd., Vihamandwa",
+  "nav": [
+    "Home",
+    "About Us",
+    "Deposit Schemes",
+    "Loan Schemes",
+    "Digital Services",
+    "Interest Rates",
+    "Calculators",
+    "Contact Us"
+  ],
+  "call": "Call Now",
+  "menu": "Menu",
+  "close": "Close",
+  "tag": "Women’s co-operative credit society • Vihamandwa",
+  "hero": "Your trust,",
+  "accent": "our strength.",
+  "intro": "Build savings, grow a business or plan a new home with personal guidance from Matoshree Urban.",
+  "loan": "Explore Loans",
+  "deposit": "Explore Deposits",
+  "quick": "Quick access",
+  "short": [
+    "Gold Loan",
+    "Daily Deposit",
+    "EMI Calculator",
+    "Interest Rates",
+    "Digital Services",
+    "Find Us"
+  ],
+  "about": "At Matoshree Urban in Vihamandwa, we help women’s groups, families, farmers and traders save regularly and plan their borrowing around everyday needs.",
+  "motto": "Service is the highest duty.",
+  "values": [
+    "Our vision",
+    "Our mission",
+    "Women’s empowerment"
+  ],
+  "principles": [
+    "A community where families can plan ahead and local businesses can grow.",
+    "Make saving a regular habit and explain borrowing costs in simple terms.",
+    "We help women’s groups discuss joint savings, account management and funding for their businesses."
+  ],
+  "details": "View details",
+  "ask": "Enquire now",
+  "before": "Before you apply",
+  "terms": "Ask the branch to confirm availability, eligibility, documents and charges. For loans and deposits, request the current rate and written terms.",
+  "rates": "Tell us which scheme, amount and term you have in mind. Ask how interest is calculated and whether any fees or early closure charges apply.",
+  "sim": "Educational simulation only. This example does not indicate UPI availability at Matoshree Urban.",
+  "calc": [
+    "Loan EMI",
+    "Deposit maturity"
+  ],
+  "fields": [
+    "Principal (₹)",
+    "Annual interest (%)",
+    "Term (months)"
+  ],
+  "results": [
+    "Monthly EMI",
+    "Maturity amount",
+    "Principal",
+    "Interest",
+    "Total repayment"
+  ],
+  "reset": "Reset",
+  "hint": "Enter your own rate for an estimate. These figures are illustrative.",
+  "method": [
+    "Monthly reducing balance, excluding fees.",
+    "Single deposit with quarterly compounding and proportional interest for extra months, before tax."
+  ],
+  "invalid": "Check the values against the ranges shown.",
+  "fort": "Maharashtra • Fort of the month",
+  "forts": [
+    "Raigad",
+    "Pratapgad",
+    "Panhala",
+    "Shivneri",
+    "Lohagad",
+    "Janjira",
+    "Sindhudurg",
+    "Salher",
+    "Vijaydurg",
+    "Khanderi",
+    "Sinhagad",
+    "Vishalgad"
+  ],
+  "faq": "Frequently asked questions",
+  "questions": [
+    "How do I start saving daily?",
+    "Can our women’s group open an account?",
+    "What should I bring for a loan enquiry?",
+    "Can I make a payment here?",
+    "How can I confirm a rate?"
+  ],
+  "answers": [
+    "Contact the branch about the daily deposit amount, collection arrangements and receipts.",
+    "Ask the branch about group eligibility, the resolution and authorised signatories.",
+    "Call first with your intended amount and purpose. Staff can confirm which records are needed.",
+    "No. The transfer is an educational example. Never share a PIN, password or OTP.",
+    "Ask the branch for the current rate for your chosen amount and term before deciding."
+  ],
+  "address": "Chhatrapati Sambhaji Maharaj Chowk, Vihamandwa, Taluka Paithan, District Chhatrapati Sambhajinagar, Maharashtra.",
+  "maps": "Open in Google Maps",
+  "form": "Customer enquiry",
+  "inputs": [
+    "Full name",
+    "Mobile number",
+    "Your question"
+  ],
+  "error": "Enter your name, a 10-digit mobile number and your question.",
+  "privacy": "Your email app will open. Review and send there. Leave out account details, PINs and OTPs.",
+  "send": "Prepare email",
+  "fallback": "If your email app did not open, email us directly.",
+  "names": [
+    "Gold Loan",
+    "Home Loan",
+    "Vehicle Loan",
+    "Personal Loan",
+    "Baliraja Agricultural Assistance Loan",
+    "Crop Loan",
+    "Women’s Self-Help Group Loan",
+    "Salary Loan",
+    "Loan Against Fixed Deposit",
+    "Cash Credit",
+    "Daily Savings Loan",
+    "Daily Deposit (Pigmy)",
+    "Fixed Deposit",
+    "Group Account Enquiry",
+    "SMS Banking",
+    "Aadhaar Banking",
+    "Net Banking",
+    "Mobile Banking",
+    "Electricity Bill Payment",
+    "Cheque Clearing"
+  ],
+  "description": [
+    "Borrow against gold jewellery. Ask how purity and weight affect valuation and how pledged items are returned.",
+    "Plan a purchase or construction. Discuss your contribution, property papers and a manageable monthly instalment.",
+    "Use a dealer quotation to compare the down payment, repayment term and monthly cost.",
+    "Discuss a one-time family expense and a repayment plan that fits your household budget.",
+    "Estimate the cost of farm equipment or improvements and discuss payments around seasonal income.",
+    "Plan seed, fertiliser and cultivation expenses for the season. Ask how repayment aligns with harvest.",
+    "Discuss your group’s enterprise plan, savings records and how members will share repayments.",
+    "Compare repayments with take-home pay. Check income proof and employer documentation with the branch.",
+    "Ask about pledging an existing deposit, the borrowing limit and what happens at maturity.",
+    "Plan short-term working capital for stock and supplier payments. Ask about limits and renewal.",
+    "Ask how your daily savings history affects borrowing and how repayments are recorded.",
+    "Set aside small amounts from daily earnings. Confirm the collection schedule and how to verify receipts.",
+    "Explore setting aside a lump sum. Ask about interest payouts, renewal and early withdrawal.",
+    "Plan joint savings with your group. Ask about operating instructions and signing authority.",
+    "Ask about registering your mobile number for transaction alerts and updating it when it changes.",
+    "Check which Aadhaar-based transactions are supported at the branch and how consent is recorded.",
+    "Contact the branch for online account access options and the verified sign-in address.",
+    "Check app availability, device registration and how to report a lost phone.",
+    "Ask whether your electricity provider is supported and how to get a payment receipt.",
+    "Check cheque submission times, expected clearing time and how to track a returned cheque."
+  ],
+  "transfer": {
+    "title": "How a bank transfer works",
+    "demo": "Demo only · No real money moves",
+    "sub": "Follow a ₹1,000 UPI payment from Asha to Ravi.",
+    "left": "Asha’s bank",
+    "right": "Ravi’s bank",
+    "via": "UPI network",
+    "sent": "Debited",
+    "received": "Credited",
+    "bal": "Balance",
+    "success": "Confirmed",
+    "approved": "Approved",
+    "step": "Step",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay",
+    "stage": "Transfer steps",
+    "steps": [
+      [
+        "Review and approve",
+        "Asha checks Ravi’s name and the ₹1,000 amount, then approves the payment in her app."
+      ],
+      [
+        "Asha’s bank debits ₹1,000",
+        "Her bank verifies the request and deducts ₹1,000 from her account."
+      ],
+      [
+        "UPI routes the payment",
+        "The UPI network sends the payment instruction to Ravi’s bank."
+      ],
+      [
+        "Ravi’s bank credits ₹1,000",
+        "His bank adds ₹1,000 to his account. His balance is now ₹4,000."
+      ],
+      [
+        "Transfer confirmed",
+        "Ravi’s bank confirms the credit. Asha’s app shows that the payment succeeded."
+      ]
+    ]
+  }
+}
