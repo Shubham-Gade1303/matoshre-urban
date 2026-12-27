@@ -54,4 +54,4 @@ export function group(i: number) {
       : 4;
 }
 export const phone = "+919284699392",
-  email = "Matosriurbanvihamandwa@gmail.com";
+  email = "matoshriurbanvihamandwa@gmail.com";
