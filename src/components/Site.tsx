@@ -94,7 +94,11 @@ const mapUrl = "https://maps.app.goo.gl/7fsAWeL4Y9G3qp6D9";
 const mapPin = "19.4558233,75.5789359";
 const subscribe = (fn: () => void) => {
   window.addEventListener("storage", fn);
-  return () => window.removeEventListener("storage", fn);
+  window.addEventListener("mu-language", fn);
+  return () => {
+    window.removeEventListener("storage", fn);
+    window.removeEventListener("mu-language", fn);
+  };
 };
 function language() {
   try {
@@ -119,8 +123,8 @@ function Logo() {
 }
 export function Shell({ children }: { children: React.ReactNode }) {
   const saved = useSyncExternalStore(subscribe, language, () => false);
-  const [preferred, set] = useState<boolean>();
-  const english = preferred ?? saved,
+  const [fallback, setFallback] = useState<boolean>();
+  const english = fallback ?? saved,
     t = english ? en : mr;
   const [open, toggle] = useState(-1),
     [drawer, show] = useState(false);
@@ -222,10 +226,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   key={x}
                   aria-pressed={english === !!i}
                   onClick={() => {
-                    set(!!i);
                     try {
                       localStorage.setItem("mu-lang", i ? "en" : "mr");
-                    } catch {}
+                      setFallback(undefined);
+                      window.dispatchEvent(new Event("mu-language"));
+                    } catch {
+                      setFallback(!!i);
+                    }
                   }}
                 >
                   {english === !!i && (
@@ -705,7 +712,7 @@ export function Site({ slug }: { slug: string }) {
       {show(6, 11, 12) && (
         <section className="wrap">
           {home && heading(6)}
-          <Calculator t={t} start={+(page === 12)} />
+          <Calculator lang={lang} key={slug} t={t} start={+(page === 12)} />
         </section>
       )}
       {show(5) && (

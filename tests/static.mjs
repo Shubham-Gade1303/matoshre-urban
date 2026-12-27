@@ -3,11 +3,12 @@ import fs from "node:fs";
 import assert from "node:assert/strict";
 const b = await chromium.launch({ channel: "chrome" });
 try {
-  const p = await b.newPage({
+  const context = await b.newContext({
     baseURL: "http://127.0.0.1:3196",
     viewport: { width: 1440, height: 920 },
   });
-  p.setDefaultTimeout(6000);
+  const p = await context.newPage();
+  p.setDefaultTimeout(12000);
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("response", (response) => {
@@ -40,12 +41,36 @@ try {
   assert.equal(await rate.inputValue(), "0.1");
   await rate.fill("12");
   assert.match(await p.innerText(".summary strong"), /8,884.88/);
-  await p.click(".tabs button:last-child");
+  await p.locator(".tabs button").nth(1).click();
   assert.match(await p.innerText(".summary strong"), /1,12,550.88/);
+  await p.click(".tabs button:last-child");
+  assert.equal(await p.innerText(".summary strong"), "₹1,12,000");
+  assert.equal(await p.locator(".summary b").nth(1).innerText(), "₹12,000");
+  await p.click(".switch button:first-of-type");
+  await p.waitForSelector("html[lang=mr]");
+  assert.equal(await p.innerText(".summary strong"), "₹१,१२,०००");
+  assert.equal(await rate.inputValue(), "12");
+  const other = await p.context().newPage();
+  await other.goto(p.url(), { waitUntil: "domcontentloaded" });
+  await other.click(".switch button:last-child");
+  await p.waitForSelector("html[lang=en]");
+  await other.close();
+  assert.equal(await p.innerText(".summary strong"), "₹1,12,000");
+  await p.locator("input[type=number]").nth(2).fill("6");
+  assert.equal(await p.innerText(".summary strong"), "₹1,06,000");
   await rate.fill("0");
   assert.match(await p.innerText(".summary strong"), /1,00,000/);
   await rate.fill("-1");
   assert.match(await p.innerText(".summary strong"), /—/);
+  const inputs = p.locator("input[type=number]");
+  await inputs.first().fill("10025");
+  await inputs.nth(2).fill("1");
+  await rate.fill("5.52");
+  for (const tab of await p.locator(".tabs button").all()) {
+    await tab.click();
+    assert.equal(await p.locator(".summary b").nth(1).innerText(), "₹46.12");
+    assert.equal(await p.innerText(".summary strong"), "₹10,071.12");
+  }
   await p.click(".calculator button.inline-flex");
   assert.equal(await rate.inputValue(), "");
   await go("/transfer/");

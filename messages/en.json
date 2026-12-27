@@ -51,6 +51,9 @@
     "Loan EMI",
     "Deposit maturity"
   ],
+  "simple": "Simple interest",
+  "simpleTotal": "Principal + interest",
+  "simpleMethod": "Interest = principal × annual rate (%) × months ÷ 1,200.",
   "fields": [
     "Principal (₹)",
     "Annual interest (%)",
