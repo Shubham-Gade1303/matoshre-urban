@@ -4,7 +4,7 @@
 
 The original export has 38 public routes. The repository supplied two translations, 11 loan topics, two deposit topics and one group account enquiry, six digital service topics, a phone number, an email address and a street address. The office map uses the owner's Vihamandwa pin. The calendar and the requested card kit were absent. The existing loan, deposit and service pages remain enquiry guides. Their presence should never be treated as proof of current availability.
 
-The upgrade adds website privacy and grievance guidance, bringing the current export to 40 public routes. It adds product selection, product-specific email drafts and questions for a branch visit. The existing transfer simulation and new card demonstration move no money. The website does not submit applications or send email on behalf of visitors.
+The upgrade adds website privacy and grievance guidance, an opening ceremony gallery and a Careers page, bringing the current export to 42 public routes. It adds product selection, product-specific WhatsApp drafts and questions for a branch visit. The existing transfer simulation and new card demonstration move no money. The website does not submit applications or send email on behalf of visitors.
 
 ## Client checklist before publication
 
@@ -12,10 +12,10 @@ The upgrade adds website privacy and grievance guidance, bringing the current ex
 - [ ] Confirm daily and fixed deposits, group account classification, other deposit schemes, eligibility, payout options, renewal, early withdrawal and terms. Provide an approved checklist for each loan covering documents, collateral, guarantors, limits and eligibility. Current pages ask questions instead of stating requirements.
 - [ ] Confirm SMS, Aadhaar, online and mobile banking, electricity payments and cheque clearing. Supply official links and activation instructions if applicable. The UPI illustration does not verify UPI availability.
 - [ ] Provide signed, effective-dated rate and fee sheets with terms, applicable products and a public source. Calculators take the visitor's rate. Input ranges are calculation limits only. Confirm the monthly reducing EMI and quarterly FD estimates are appropriate illustrations.
-- [ ] Verify the registered bilingual name, office address, opening hours, street-level location, phone and enquiry mailbox. The supplied Google Maps link identifies Vihamandwa. Verify it pinpoints the intended entrance. Confirm organisation history, mission and vision.
+- [ ] Verify the registered bilingual name, office address, opening hours, street-level location, phone and WhatsApp number. The supplied Google Maps link identifies Vihamandwa. Verify it pinpoints the intended entrance. Confirm organisation history, mission and vision.
 - [ ] Supply the current board roster, terms, roles, approved portraits and permissions. For financial highlights supply audited dates, units, published source and exact figures. No figures or names are prefilled.
 - [ ] Supply dated news and notices, approved gallery images with bilingual captions and rights, and current downloadable forms with version dates and accessible files.
-- [ ] Supply the approved privacy policy, hosting and email retention information, designated grievance officer, escalation channels and resolution timelines. Current guidance describes the website and general office contact only. Confirm whether an enquiry backend is required.
+- [ ] Supply the approved privacy policy, hosting and message retention information, designated grievance officer, escalation channels and resolution timelines. Current guidance describes the website and general office contact only. Confirm whether an enquiry backend is required.
 - [ ] Confirm production domain for canonical URLs and sitemap. Supply the original card kit and instructions if exact asset parity is required. The local hero uses existing artwork.
 
 ## Publishing workflow

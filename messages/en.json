@@ -112,9 +112,9 @@
     "Your question"
   ],
   "error": "Enter your name, a 10-digit mobile number and your question.",
-  "privacy": "Your email app will open. Review and send there. Leave out account details, PINs and OTPs.",
-  "send": "Prepare email",
-  "fallback": "If your email app did not open, email us directly.",
+  "privacy": "WhatsApp will open with your details. Review the message before sending. Leave out account details, PINs and OTPs.",
+  "send": "Continue to WhatsApp",
+  "fallback": "If WhatsApp didn’t open, call",
   "names": [
     "Gold Loan",
     "Home Loan",

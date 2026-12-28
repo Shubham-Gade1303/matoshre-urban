@@ -1,6 +1,6 @@
 # Matoshree Urban
 
-The site exports 40 public pages with the current content. Marathi is the default. The browser saves the visitor’s language under `mu-lang`. The hero demonstration, calculators and transfer simulation run locally. See [the client checklist](CONTENT-TO-VERIFY.md) for publication requirements.
+The site exports 42 public pages with the current content. Marathi is the default. The browser saves the visitor’s language under `mu-lang`. The hero demonstration, calculators and transfer simulation run locally. See [the client checklist](CONTENT-TO-VERIFY.md) for publication requirements.
 
 ## Development
 
@@ -38,5 +38,5 @@ Deploy the contents of `out/` to the domain root with directory index serving en
 - Use `npm run build` so the postbuild script also generates the prefetch filenames requested by Next.js on Windows.
 - Product groups are in `src/lib/routes.ts`. Bilingual interface text is in `messages/` and `src/lib/guide.ts`. Only approved records should be added to `src/lib/publications.ts`.
 - Confirm product availability directly with the society. The website publishes no rate schedule. The EMI estimate uses monthly reducing balances. The maturity estimate assumes quarterly compounding and proportional interest for leftover months.
-- The enquiry form opens a mail draft. The visitor sends it from their email app. No submission endpoint or message storage is provided.
+- The enquiry form opens a WhatsApp draft. The visitor reviews and sends it in WhatsApp. No submission endpoint or message storage is provided.
 - The UPI example is educational and uses fictional balances. It makes no payment requests.

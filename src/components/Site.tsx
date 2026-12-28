@@ -41,7 +41,7 @@ import {
   Calculator as Calc,
   Percent,
   MapPin,
-  Mail,
+  MessageCircle,
   Goal,
   HeartHandshake,
   Eye,
@@ -54,12 +54,13 @@ import {
   SheetTitle,
   SheetClose,
 } from "./ui/sheet";
-import { pages, products, group, phone, email } from "@/lib/routes";
+import { pages, products, group, phone, whatsapp } from "@/lib/routes";
 import { title } from "@/lib/locale";
 import mr from "../../messages/mr.json";
 import en from "../../messages/en.json";
 import { guide } from "@/lib/guide";
 import { published } from "@/lib/publications";
+import { Album } from "./Album";
 import { Guidance, Resources, Highlights } from "./Resources";
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -152,6 +153,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     toggle(-1);
   }
   function links(mobile = false) {
+    const labels = !mobile && english ? guide.en.desktopNav : t.nav;
     return t.nav.map((x, i) =>
       i === 2 || i === 3 || i === 4 ? (
         <div
@@ -171,7 +173,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             aria-expanded={open === i}
             onClick={() => toggle(open === i ? -1 : i)}
           >
-            {x}
+            {labels[i]}
             <ChevronDown size={14} />
           </button>
           {open === i && (
@@ -201,7 +203,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
           href={url(pages[i])}
           onClick={mobile ? leave : undefined}
         >
-          {x}
+          {labels[i]}
         </Link>
       ),
     );
@@ -218,7 +220,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <header className="top">
           <div className="bar">
             <Logo />
-            <nav aria-label={t.menu}>{links()}</nav>
+            <nav aria-label={t.menu}>
+              {links()}
+              <Link
+                href="/careers/"
+                aria-current={path === "/careers/" ? "page" : undefined}
+              >
+                {g.careers}
+              </Link>
+            </nav>
             <div className="switch">
               <Globe size={16} />
               {["मराठी", "English"].map((x, i) => (
@@ -269,11 +279,13 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 <small>{t.full}</small>
                 <div className="mobile">
                   {links(true)}
-                  {["faq", "enquiry", "grievance", ...published].map((s) => (
-                    <Link key={s} href={url(s)} onClick={leave}>
-                      {title(t, s)}
-                    </Link>
-                  ))}
+                  {["careers", "faq", "enquiry", "grievance", ...published].map(
+                    (s) => (
+                      <Link key={s} href={url(s)} onClick={leave}>
+                        {title(t, s)}
+                      </Link>
+                    ),
+                  )}
                 </div>
                 {call}
               </SheetContent>
@@ -294,7 +306,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                   {x}
                 </Link>
               ))}
-              {published.map((s) => (
+              {["careers", ...published].map((s) => (
                 <Link key={s} href={url(s)}>
                   {title(t, s)}
                 </Link>
@@ -328,9 +340,9 @@ function Contacts() {
         <Phone />
         +91 92846 99392
       </a>
-      <a href={"mailto:" + email}>
-        <Mail />
-        {email}
+      <a href={whatsapp}>
+        <MessageCircle />
+        WhatsApp
       </a>
       <a href={mapUrl}>
         <MapPin />
@@ -367,13 +379,13 @@ function Enquiry() {
           return update(1);
         update(2);
         window.location.href =
-          "mailto:" +
-          email +
-          "?subject=" +
-          encodeURIComponent(t.form + " - " + topic) +
-          "&body=" +
+          whatsapp +
+          "?text=" +
           encodeURIComponent(
-            fields.map((v, i) => t.inputs[i] + " – " + v).join("\n"),
+            [
+              t.form + " – " + topic,
+              ...fields.map((v, i) => t.inputs[i] + " – " + v),
+            ].join("\n"),
           );
       }}
     >
@@ -415,16 +427,14 @@ function Enquiry() {
         </Link>
       </p>
       <button className="btn red">
-        <Mail />
+        <MessageCircle />
         {t.send}
       </button>
       <div role="status">
         {status === 1 ? (
           t.error
         ) : status === 2 ? (
-          <a href={"mailto:" + email}>
-            {t.fallback} {email}
-          </a>
+          <a href={"tel:" + phone}>{t.fallback} +91 92846 99392</a>
         ) : null}
       </div>
     </form>
@@ -564,13 +574,16 @@ export function Site({ slug }: { slug: string }) {
   const g = guide[lang];
   const show = (...ids: number[]) => home || ids.includes(page);
   const ask = (
-    <Link
+    <a
       className="btn red"
-      href={i >= 0 ? "/enquiry/?product=" + slug : "/enquiry/"}
+      href={
+        whatsapp +
+        "?text=" +
+        encodeURIComponent(t.form + " – " + (i >= 0 ? t.names[i] : g.general))
+      }
     >
-      {t.ask}
-      <ArrowUpRight />
-    </Link>
+      <MessageCircle /> {t.ask} · WhatsApp
+    </a>
   );
   const heading = (n: number) => (
     <h2>
@@ -619,6 +632,23 @@ export function Site({ slug }: { slug: string }) {
         </div>
       )}
       {home && <Explorer />}
+      {slug === "careers" && (
+        <section className="wrap reading">
+          <article className="rounded-3xl border border-rose-100 p-6 sm:p-10">
+            <span className="eyebrow inline-flex items-center gap-2">
+              <Briefcase size={18} aria-hidden /> {g.opening}
+            </span>
+            <h2>{g.role}</h2>
+            <p>{g.roleDetails}</p>
+            <a
+              className="btn red"
+              href={whatsapp + "?text=" + encodeURIComponent(g.jobMessage)}
+            >
+              <MessageCircle aria-hidden /> {g.jobAction}
+            </a>
+          </article>
+        </section>
+      )}
       <Resources slug={slug} lang={lang} />
       {(slug === "privacy" || slug === "grievance") && (
         <>
@@ -690,6 +720,7 @@ export function Site({ slug }: { slug: string }) {
         </section>
       )}
       {show(1) && <Highlights lang={lang} />}
+      {(home || slug === "about") && <Album lang={lang} preview />}
       {!home &&
         [3, 2, 4].map(
           (n) =>

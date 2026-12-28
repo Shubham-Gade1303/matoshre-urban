@@ -1,5 +1,23 @@
 export const guide = {
   en: {
+    desktopNav: [
+      "Home",
+      "About",
+      "Deposits",
+      "Loans",
+      "Digital Services",
+      "Rates",
+      "Calculators",
+      "Contact",
+    ],
+    careers: "Careers",
+    opening: "Current opening",
+    role: "Sales Executive",
+    roleDetails:
+      "Interested in joining our sales team? Send your name and a short introduction on WhatsApp. Ask about the role, eligibility and how to apply.",
+    jobAction: "Enquire on WhatsApp",
+    jobMessage:
+      "Hello, I’m interested in the Sales Executive position at Matoshree Urban. Could you share the job details and how to apply?",
     explore: "Explore by product",
     product: "Product or service",
     general: "General enquiry",
@@ -36,12 +54,12 @@ export const guide = {
     complaintTitle: "Concerns and grievances",
     privacyText: [
       "This site stores your language choice in this browser. Clear site data to remove it. Calculator inputs stay on your device.",
-      "The enquiry form prepares a draft in your email app. The website has no enquiry database. Check the recipient and contents before sending. Your email provider handles the message.",
+      "The form opens WhatsApp with your details in the link. WhatsApp receives these details when you open the link. Review the message before sending it to the office. The website does not store enquiries.",
       "The office map loads from Google Maps. Loading it connects your browser to Google. Contact the office with questions about personal information.",
     ],
     complaintText: [
-      "For a concern about a service, call, email or visit the Vihamandwa office. Describe the issue, date and the outcome you are seeking.",
-      "Ask for an acknowledgement, a reference and the next escalation contact. Keep a copy of your correspondence. Do not email account numbers, identity documents, passwords, PINs or OTPs.",
+      "For a concern about a service, call, message us on WhatsApp or visit the Vihamandwa office. Describe the issue, date and the outcome you are seeking.",
+      "Ask for an acknowledgement, a reference and the next escalation contact. Keep a copy of your correspondence. Do not send account numbers, identity documents, passwords, PINs or OTPs.",
     ],
     library: {
       board: "Management and board",
@@ -65,6 +83,14 @@ export const guide = {
     more: "Useful links",
   },
   mr: {
+    careers: "करिअर",
+    opening: "सध्या उपलब्ध पद",
+    role: "सेल्स एक्झिक्युटिव्ह",
+    roleDetails:
+      "आमच्या विक्री संघात काम करण्याची इच्छा आहे का? WhatsApp वर तुमचे नाव आणि थोडक्यात परिचय पाठवा. कामाचे स्वरूप, पात्रता आणि अर्ज प्रक्रियेबद्दल जाणून घ्या.",
+    jobAction: "WhatsApp वर चौकशी करा",
+    jobMessage:
+      "नमस्कार, मला मातोश्री अर्बनमध्ये सेल्स एक्झिक्युटिव्ह पदासाठी अर्ज करायचा आहे. कृपया कामाचे स्वरूप आणि अर्ज प्रक्रियेची माहिती द्याल का?",
     explore: "योजना आणि सेवा निवडा",
     product: "योजना किंवा सेवा",
     general: "सर्वसाधारण चौकशी",
@@ -101,12 +127,12 @@ export const guide = {
     complaintTitle: "तक्रार निवारण",
     privacyText: [
       "तुमची भाषा या ब्राउझरमध्ये जतन होते. ती हटवण्यासाठी संकेतस्थळाचा डेटा साफ करा. गणनेसाठी भरलेले आकडे तुमच्या उपकरणावरच राहतात.",
-      "चौकशीचा फॉर्म तुमच्या ईमेल अ‍ॅपमध्ये मसुदा तयार करतो. संकेतस्थळावर चौकशीचा डेटाबेस नाही. पाठवण्यापूर्वी पत्ता आणि मजकूर तपासा. संदेश तुमच्या ईमेल सेवेमार्फत पाठवला जातो.",
+      "फॉर्ममधील माहिती लिंकद्वारे WhatsApp कडे जाते. कार्यालयाला संदेश पाठवण्यापूर्वी तो तपासा. संकेतस्थळावर चौकशीची माहिती साठवली जात नाही.",
       "कार्यालयाचा नकाशा पाहताना तुमचा ब्राउझर Google Maps शी जोडला जातो. वैयक्तिक माहितीबाबत प्रश्न असल्यास कार्यालयाशी संपर्क साधा.",
     ],
     complaintText: [
-      "सेवेबाबत तक्रार असल्यास विहामांडवा कार्यालयात फोन, ईमेल किंवा प्रत्यक्ष भेटीद्वारे संपर्क साधा. समस्या, तारीख आणि अपेक्षित निराकरण कळवा.",
-      "पोचपावती, संदर्भ क्रमांक आणि पुढील संपर्काची माहिती मागा. पत्रव्यवहाराची प्रत ठेवा. खाते क्रमांक, ओळखपत्रे, पासवर्ड, पिन किंवा ओटीपी ईमेलने पाठवू नका.",
+      "सेवेबाबत तक्रार असल्यास विहामांडवा कार्यालयात फोन, WhatsApp किंवा प्रत्यक्ष भेटीद्वारे संपर्क साधा. समस्या, तारीख आणि अपेक्षित निराकरण कळवा.",
+      "पोचपावती, संदर्भ क्रमांक आणि पुढील संपर्काची माहिती मागा. पत्रव्यवहाराची प्रत ठेवा. खाते क्रमांक, ओळखपत्रे, पासवर्ड, पिन किंवा ओटीपी WhatsApp वर पाठवू नका.",
     ],
     library: {
       board: "व्यवस्थापन व संचालक मंडळ",

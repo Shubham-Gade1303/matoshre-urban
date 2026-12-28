@@ -19,6 +19,7 @@ export function title(t: Copy, slug: string) {
       t.short[5],
       g.privacyTitle,
       g.complaintTitle,
+      g.careers,
       ...published.map((key) => g.library[key]),
     ][pages.indexOf(slug)] ?? t.names[products.indexOf(slug)]
   );

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
+import { Album } from "./Album";
 import { guide } from "@/lib/guide";
 import {
   figures,
@@ -55,18 +56,11 @@ export function Resources({ slug, lang }: { slug: string; lang: Lang }) {
   const g = guide[lang];
   const key = published.find((k) => k === slug);
   if (!key) return null;
+  if (key === "gallery") return <Album lang={lang} />;
   return (
     <section className="wrap catalog">
       {library[key].map((item) => (
         <article className="tile" key={item.title.en}>
-          {"image" in item && typeof item.image === "string" && (
-            <Image
-              src={item.image}
-              alt={item.title[lang]}
-              width={640}
-              height={420}
-            />
-          )}
           {"portrait" in item && item.portrait && (
             <Image
               src={item.portrait}

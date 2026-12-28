@@ -54,7 +54,10 @@ try {
     );
     await p.locator(".explorer .tile").first().click();
     await p.waitForURL("**/gold-loan/");
-    await p.locator(".product .red").click();
+    const chat = new URL(await p.locator(".product .red").getAttribute("href"));
+    assert.equal(chat.origin + chat.pathname, "https://wa.me/919284699392");
+    assert.ok(chat.searchParams.get("text").includes(copy.names[0]));
+    await p.goto("/enquiry/?product=gold-loan");
     await p.waitForURL("**/enquiry/?product=gold-loan");
     await p.locator("form select").waitFor();
     assert.equal(await p.locator("form select").inputValue(), "gold-loan");

@@ -43,6 +43,7 @@ export const pages = [
   "location",
   "privacy",
   "grievance",
+  "careers",
   ...published,
 ];
 export const routes = [...pages.slice(1), ...products];
@@ -54,4 +55,4 @@ export function group(i: number) {
       : 4;
 }
 export const phone = "+919284699392",
-  email = "matoshriurbanvihamandwa@gmail.com";
+  whatsapp = "https://wa.me/" + phone.slice(1);
