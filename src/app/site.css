@@ -463,7 +463,7 @@ form,
   max-width: 800px;
   font-size: 19px;
 }
-.product svg:first-child {
+.product > svg:first-child {
   margin-bottom: 12px;
 }
 .calculator {

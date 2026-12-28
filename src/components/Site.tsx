@@ -41,7 +41,6 @@ import {
   Calculator as Calc,
   Percent,
   MapPin,
-  MessageCircle,
   Goal,
   HeartHandshake,
   Eye,
@@ -332,6 +331,17 @@ export function Shell({ children }: { children: React.ReactNode }) {
     </Locale.Provider>
   );
 }
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path
+        fillRule="evenodd"
+        d="M12.05 1a11 11 0 0 0-9.53 16.5L1 23l5.65-1.48A11 11 0 1 0 12.05 1Zm0 1.9a9.1 9.1 0 1 1-4.8 16.83l-.34-.2-3.22.84.86-3.13-.23-.36A9.1 9.1 0 0 1 12.05 2.9Z"
+      />
+      <path d="M8.6 6.8c.3 0 .46.1.6.44l1.08 2.56c.1.26.04.49-.12.7l-.83 1.01c-.15.17-.16.32-.04.53a8.3 8.3 0 0 0 3.95 3.4c.24.1.4.07.56-.12l1.16-1.43c.17-.21.36-.25.62-.15l2.63 1.24c.25.13.33.22.3.53-.08 1.47-1.17 2.55-2.82 2.65-1.2.07-3.25-.65-5.25-2.17-2.06-1.56-4.13-4.23-4.13-6.22 0-1.2.49-2.02 1.13-2.63.24-.23.5-.34.82-.34Z" />
+    </svg>
+  );
+}
 function Contacts() {
   const t = useContext(Locale);
   return (
@@ -341,7 +351,7 @@ function Contacts() {
         +91 92846 99392
       </a>
       <a href={whatsapp}>
-        <MessageCircle />
+        <WhatsAppIcon />
         WhatsApp
       </a>
       <a href={mapUrl}>
@@ -427,7 +437,7 @@ function Enquiry() {
         </Link>
       </p>
       <button className="btn red">
-        <MessageCircle />
+        <WhatsAppIcon />
         {t.send}
       </button>
       <div role="status">
@@ -582,7 +592,7 @@ export function Site({ slug }: { slug: string }) {
         encodeURIComponent(t.form + " – " + (i >= 0 ? t.names[i] : g.general))
       }
     >
-      <MessageCircle /> {t.ask} · WhatsApp
+      <WhatsAppIcon /> {t.ask} · WhatsApp
     </a>
   );
   const heading = (n: number) => (
@@ -644,7 +654,7 @@ export function Site({ slug }: { slug: string }) {
               className="btn red"
               href={whatsapp + "?text=" + encodeURIComponent(g.jobMessage)}
             >
-              <MessageCircle aria-hidden /> {g.jobAction}
+              <WhatsAppIcon /> {g.jobAction}
             </a>
           </article>
         </section>
